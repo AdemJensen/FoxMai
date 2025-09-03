@@ -1,0 +1,14 @@
+<Solution>
+
+  <Project Path="FoxMai.Build/FoxMai.Build.csproj" />
+
+  <Project Path="FoxMai.Config.HeadlessLoader/FoxMai.Config.HeadlessLoader.csproj" />
+  <Project Path="FoxMai.Config.Interfaces/FoxMai.Config.Interfaces.csproj" />
+  <Project Path="FoxMai.Config/FoxMai.Config.csproj" />
+  <Project Path="FoxMai.Core/FoxMai.Core.csproj" />
+  <Project Path="FoxMai.Mods/FoxMai.Mods.csproj" />
+
+  <Project Path="FoxMai.ErrorReport/FoxMai.ErrorReport.csproj" />
+  <Project Path="FoxMai/FoxMai.csproj" />
+
+</Solution>

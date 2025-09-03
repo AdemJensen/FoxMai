@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>FoxMai</RootNamespace>
+    <AssemblyName>FoxMai</AssemblyName>
+    <TargetFramework>net472</TargetFramework>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>12</LangVersion>
+    <NoWarn>414</NoWarn>
+    <AssemblySearchPaths>$(ProjectDir)../Libs/;$(AssemblySearchPaths)</AssemblySearchPaths>
+    <OutputPath>$(ProjectDir)../Output/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>None</DebugType>
+    <Optimize>true</Optimize>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DefineConstants>DEBUG</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../FoxMai.Config.Interfaces/FoxMai.Config.Interfaces.csproj" />
+    <ProjectReference Include="../FoxMai.Config/FoxMai.Config.csproj" />
+    <ProjectReference Include="../FoxMai.Core/FoxMai.Core.csproj" />
+    <ProjectReference Include="../FoxMai.Mods/FoxMai.Mods.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib" />
+    <Reference Include="0Harmony" />
+    <Reference Include="MelonLoader" />
+  </ItemGroup>
+
+  <UsingTask TaskName="PostBuildPatch" AssemblyFile="$(OutputPath)FoxMai.Build.dll" />
+  <Target Name="PostBuildPatch" AfterTargets="AfterBuild" Condition=" '$(Configuration)' == 'Release' ">
+    <PostBuildPatch DllPath="$(OutputPath)$(AssemblyName).dll" />
+  </Target>
+
+  <UsingTask TaskName="GenerateExampleConfig" AssemblyFile="$(OutputPath)FoxMai.Build.dll" />
+  <Target Name="GenerateExampleConfig" AfterTargets="AfterBuild">
+    <GenerateExampleConfig DllPath="$(OutputPath)$(AssemblyName).dll" OutputPath="$(OutputPath)" />
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(OutputPath)FoxMai.Config.Interfaces.dll">
+      <LogicalName>FoxMai.Config.Interfaces.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(OutputPath)FoxMai.Config.dll">
+      <LogicalName>FoxMai.Config.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(OutputPath)FoxMai.Core.dll">
+      <LogicalName>FoxMai.Core.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(OutputPath)FoxMai.Mods.dll">
+      <LogicalName>FoxMai.Mods.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(OutputPath)FoxMai.ErrorReport.exe">
+      <LogicalName>FoxMai.ErrorReport.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="configSort.yaml">
+      <LogicalName>configSort.yaml</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
